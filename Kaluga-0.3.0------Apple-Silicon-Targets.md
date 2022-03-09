@@ -1,10 +1,10 @@
 # Intro
-Since version `0.3.0` we have introduced the new apple silicon support which mean the way we are declaring iOS targets in `build.gradle` has changed along with Xcode framework setup. Following you'll find a guideline to how make your project compatible with this new version of Kaluga
+Since version `0.3.0` we have introduced the new Apple Silicon targets ( only iOS for now, macOS will follow soon ) support which means that the way we were declaring iOS targets in `build.gradle` has changed along with Xcode framework setup. Following you'll find a guideline to how make your project compatible with this new version of Kaluga and this new settings is the new base from now on on all our projects.
 
 # Guideline
 
 ## 1. build.gradle.kts
-In this file we need to add the iOS arm64 simulator as a target.
+In this file we need to add the `iosSimulatorArm64` target.
 
 ### Code to be removed
 ```kotlin
@@ -22,6 +22,8 @@ Or any other static reference to iOS targets
 
 ### Code to be replaced - Part 1
 ```koltin
+val target: KotlinNativeTarget.() -> Unit = ...
+
 ios(configure = target) 
 
 or 
@@ -44,6 +46,8 @@ iosSimulatorArm64()
 ```
 
 ### Code to be replaced - Part 2
+There is no need anymore to reference the dir since the new way with `dependOn` does it.
+
 ```koltin
 named("ios${iosArchitecture}Main") {
     kotlin.srcDirs("src/iosMain/kotlin")
@@ -84,12 +88,12 @@ val iosTest by creating {
 
 ## 2. Xcode setup
 ### Code to be removed
-Remove all the reference about the shared framework of target in here:
+Remove all the reference about the shared framework of all targets in here:
 
 ![Screenshot 2022-03-09 at 10 11 18](https://user-images.githubusercontent.com/895478/157409994-a49637f1-f5a9-4f4d-846a-1730e2202aa5.png)
 
 ### Code to be replaced - Part 1
-Either in `Build Phases` or in `xcconfig` files if you are those with the follow script
+Either in `Build Phases` or in `xcconfig` files if you are using those, replace the `gradlew` script with the follow one
 ```
 # Root where to run gradlew
 cd "$SRCROOT/../"
@@ -98,7 +102,7 @@ cd "$SRCROOT/../"
 ```
 
 ### Code to be replaced - Part 2
-Either in `Build Settings` or in `xcconfig` files if you are those, replace the `FRAMEWORK_SEARCH_PATHS` with
+Either in `Build Settings` or in `xcconfig` files if you are using those, replace the `FRAMEWORK_SEARCH_PATHS` with
 ```
 # Select which module needs to run the task
 $(SRCROOT)/../YOUR_MODULE_NAME/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
