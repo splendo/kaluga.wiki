@@ -1,6 +1,8 @@
 # Intro
 Since version `0.3.0` we have introduced the new Apple Silicon targets ( only iOS for now, macOS will follow soon ) support which means that the way we were declaring iOS targets in `build.gradle` has changed along with Xcode framework setup. Following you'll find a guideline to how make your project compatible with this new version of Kaluga and this new settings is the new base from now on on all our projects.
 
+All project dependencies or submodules **MUST** support Apple Silicon or have the same changes described in this guideline in order to have the whole project build properly.
+
 # Guideline
 
 ## 1. build.gradle.kts
