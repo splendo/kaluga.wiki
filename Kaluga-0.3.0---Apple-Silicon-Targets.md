@@ -18,6 +18,7 @@ extra["isArm64"] = isArm64
 extra["iosArchitecture"] = iosArchitecture
 ...
 ```
+Or any other static reference to iOS targets
 
 ### Code to be replaced - Part 1
 ```koltin
@@ -27,7 +28,9 @@ or
 
 ios()
 ```
+
 with 
+
 ```koltin
 iosX64(configure = target)
 iosArm64(configure = target)
@@ -56,6 +59,7 @@ val iosTest by getting
 ```
 
 with 
+
 ```koltin
 val iosX64Main by getting
 val iosArm64Main by getting
@@ -80,6 +84,25 @@ val iosTest by creating {
 
 ## 2. Xcode setup
 ### Code to be removed
+Remove all the reference about the shared framework of target in here:
+
+![Screenshot 2022-03-09 at 10 11 18](https://user-images.githubusercontent.com/895478/157409994-a49637f1-f5a9-4f4d-846a-1730e2202aa5.png)
+
+### Code to be replaced - Part 1
+Either in `Build Phases` or in `xcconfig` files if you are those with the follow script
+```
+# Root where to run gradlew
+cd "$SRCROOT/../"
+# Select which module needs to run the task
+./gradlew :YOUR_MODULE_NAME:embedAndSignAppleFrameworkForXcode
+```
+
+### Code to be replaced - Part 2
+Either in `Build Settings` or in `xcconfig` files if you are those, replace the `FRAMEWORK_SEARCH_PATHS` with
+```
+# Select which module needs to run the task
+$(SRCROOT)/../YOUR_MODULE_NAME/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+```
 
 
 
