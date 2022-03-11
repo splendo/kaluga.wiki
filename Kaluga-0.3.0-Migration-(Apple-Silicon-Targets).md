@@ -90,7 +90,7 @@ val iosTest by creating {
 
 ## 2. Xcode setup
 ### Code to be removed
-Remove all the reference about the shared framework of all targets in here:
+Remove all the reference about the shared framework in all Xcode targets in here:
 
 ![Screenshot 2022-03-09 at 10 11 18](https://user-images.githubusercontent.com/895478/157409994-a49637f1-f5a9-4f4d-846a-1730e2202aa5.png)
 
