@@ -106,7 +106,7 @@ cd "$SRCROOT/../"
 ### Code to be replaced - Part 2
 Either in `Build Settings` or in `xcconfig` files if you are using those, replace the `FRAMEWORK_SEARCH_PATHS` with
 ```
-# Select which module needs to run the task
+# Select from which module needs to get the framework
 $(SRCROOT)/../YOUR_MODULE_NAME/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
 ```
 
