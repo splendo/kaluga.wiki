@@ -103,6 +103,8 @@ cd "$SRCROOT/../"
 ./gradlew :YOUR_MODULE_NAME:embedAndSignAppleFrameworkForXcode
 ```
 
+If in your old script there were some `User-Defined` properties, just remove them as well in your `Build Settings`. Just scroll to the very bottom of `Build Settings` and check them under `User-Defined`.
+
 ### Code to be replaced - Part 2
 Either in `Build Settings` or in `xcconfig` files if you are using those, replace the `FRAMEWORK_SEARCH_PATHS` with
 ```
