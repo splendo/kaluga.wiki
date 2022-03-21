@@ -102,6 +102,7 @@ cd "$SRCROOT/../"
 # Select which module needs to run the task
 ./gradlew :YOUR_MODULE_NAME:embedAndSignAppleFrameworkForXcode
 ```
+![packforxcode-in-project-settings](https://user-images.githubusercontent.com/895478/159254340-f339b8d7-82da-419c-8ada-a1320c7344ae.png)
 
 If in your old script there were some `User-Defined` properties, just remove them as well in your `Build Settings`. Just scroll to the very bottom of `Build Settings` and check them under `User-Defined`.
 
@@ -111,6 +112,12 @@ Either in `Build Settings` or in `xcconfig` files if you are using those, replac
 # Select from which module needs to get the framework
 $(SRCROOT)/../YOUR_MODULE_NAME/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
 ```
+![framework-search-path-in-xcode-project-settings](https://user-images.githubusercontent.com/895478/159254830-f7112fc5-27c8-4a4a-9099-d9dc8b199c5e.png)
 
-
+### Code to be replaced - Part 3
+In `Other Linker flags` under the `Linking` section:
+```
+$(inherited) -framework shared
+```
+![other-linker-flags-in-xcode-project-settings](https://user-images.githubusercontent.com/895478/159254747-8ea76428-3069-4f0c-acb7-4bce364e3d10.png)
 
