@@ -121,3 +121,7 @@ $(inherited) -framework shared
 ```
 ![other-linker-flags-in-xcode-project-settings](https://user-images.githubusercontent.com/895478/159254747-8ea76428-3069-4f0c-acb7-4bce364e3d10.png)
 
+### Error `KOTLIN_FRAMEWORK_BUILD_TYPE`
+In case you get `KOTLIN_FRAMEWORK_BUILD_TYPE` error while building, just add that in your `User-Defined` inside `Build Settings` as below:
+![Screenshot 2022-05-04 at 12 49 01](https://user-images.githubusercontent.com/895478/166667642-5cc323bc-9db0-4447-8b90-19ffd91c4294.png)
+
