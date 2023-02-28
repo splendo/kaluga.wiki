@@ -7,7 +7,7 @@ Kaluga 1.0.0 moves to Kotlin 1.8 and enables the New Memory Model.
 * Dependencies to `Stately` have been removed. For atomicity use [AtomicFU](https://github.com/Kotlin/kotlinx-atomicfu).
 * Remove all `freeze()` calls as they no longer work.
 
-## Base
+### Base
 * `TimeZone` has been renamed to `KalugaTimeZone`.
 * `Locale` has been renamed to `KalugaLocale`.
 * `ServiceMonitor` has been moved to the [`service` Module](https://github.com/splendo/kaluga/tree/master/service).
