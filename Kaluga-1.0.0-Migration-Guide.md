@@ -72,7 +72,7 @@ Kaluga 1.0.0 moves to Kotlin 1.8 and enables the New Memory Model.
 * `Image` has been renamed to `KalugaImage`.
 * `TextAlignment` has been renamed to `KalugaTextAlignment`.
 * `TextStyle` has been renamed to `KalugaTextStyle`.
-* `KalugaImage.tinted() now returns the newly created `TintedImage`.
+* `KalugaImage.tinted() now returns the newly created TintedImage`.
    * See [Android Resources](#resources-1) and [iOS Resources](#resources-2) on how to render these.
 
 ### Scientific
